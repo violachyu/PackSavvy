@@ -8,17 +8,26 @@
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
+    @StateObject private var nav = AppNav()
 
-#Preview {
-    ContentView()
+    var body: some View {
+        NavigationStack(path: $nav.path) {
+            SplashView()
+                .navigationDestination(for: Route.self) { route in
+                    switch route {
+                    case .login: LoginView()
+                    case .home: HomeView()
+                    case .newTrip: NewTripView()
+                    case .packingOverview: PackingOverviewView()
+                    case .customizePacking: CustomizePackingListView()
+                    case .capturePhoto(let title): CapturePhotoView(itemTitle: title)
+                    case .managePhotos(let title): ManagePhotosView(itemTitle: title)
+                    case .lastMinute: LastMinuteChecklistView()
+                    case .tripsList: TripsListView()
+                    }
+                }
+        }
+        .environmentObject(nav)
+        .tint(.black) // match monochrome UI
+    }
 }
